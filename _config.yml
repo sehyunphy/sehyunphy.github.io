@@ -2,31 +2,40 @@
 # Site settings. Edit the values below; the site rebuilds automatically after you commit.
 # ─────────────────────────────────────────────
 title: Sehyun Oh
-description: Research, reading notes, and daily arXiv picks.
+description: Quantum materials, ultrafast spectroscopy, and light–matter interactions.
 
 owner:
   name: Sehyun Oh
   # One sentence about what you study. This becomes the large headline on the home page.
-  statement: I study how light reshapes electronic states in quantum materials.
+  statement: I explore how light can reveal and control quantum states of matter.
   # Shown under the headline
-  byline: PhD student, University of Chicago
+  byline: PhD Student in Quantum Science and Engineering, University of Chicago
   email: hermannoh@uchicago.edu
   # Optional portrait: upload a photo to assets/img/ and put its path here, e.g. /assets/img/me.jpg
   photo: /assets/261226_ProfilePhoto_SehyunOh.jpg
   # Short bio in Markdown, shown in the "About" section on the home page
   bio: |
-    I am a PhD student at the University of Chicago. Replace this paragraph with a few
-    sentences about your research questions, the techniques you use, and what you are
-    working on now.
+    I am a PhD student in the Pritzker School of Molecular Engineering at the
+    University of Chicago, working with Professor Shuolong Yang. My research
+    focuses on the ultrafast dynamics of correlated quantum materials,
+    particularly high-temperature superconductors.
+
+    Using time- and angle-resolved photoemission spectroscopy (trARPES)
+    and time-resolved X-ray diffraction (trXRD), I investigate how electronic
+    and lattice degrees of freedom interact out of equilibrium. My broader
+    goal is to understand and engineer superconductivity through light–matter
+    interactions and cavity engineering.
+
+    I received my B.S. in Physics from Seoul National University in 2026.
 
 # Links shown under the headline. Remove any you don't use.
 links:
   - label: Email
     url: mailto:hermannoh@uchicago.edu
   - label: CV
-    url: /files/261226_CV_SehyunOh.pdf            # upload cv.pdf to the files/ folder
+    url: /files/261226_CV_SehyunOh.pdf
   - label: Google Scholar
-    url: https://scholar.google.com/citations?user=ci_nq5wAAAAJ&hl=en/
+    url: https://scholar.google.com/citations?user=ci_nq5wAAAAJ&hl=en
   - label: GitHub
     url: https://github.com/sehyunphy
   - label: ORCID
