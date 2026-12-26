@@ -16,6 +16,7 @@
 <button aria-label="Zoom out">−</button><button aria-label="Zoom in">+</button><button>Reset</button></div>
 <svg aria-label="Interactive paper network"></svg>
 <output aria-live="polite"></output>
-<div hidden id="digest">{{ site.data.daily_papers | jsonify | escape }}</div>
+<div hidden id="digest">{{ digest_days | jsonify | escape }}</div>
 <script src="{{ '/assets/js/atlas.js' | relative_url }}" defer></script>
 </section>
+

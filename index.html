@@ -37,7 +37,8 @@ title: About
 {% endif %}
 
 <section class="band"><header><h2>Reading &amp; writing</h2></header><div class="band-body contacts"><a href="/arxiv/"><i class="fa-solid fa-diagram-project"></i>arXiv picks &amp; map</a><a href="/reviews/"><i class="fa-solid fa-book-open"></i>Reviews</a><a href="/blog/"><i class="fa-solid fa-camera"></i>Blog</a></div></section>
-{% assign latest = site.data.daily_papers | first %}
+{% include digest-days.html %}
+{% assign latest = digest_days | first %}
 {% if latest %}<section class="band"><header><h2>Latest picks</h2><p>{{ latest.date | date: "%B %-d, %Y" }}</p></header><div class="band-body">{% include paper-list.html papers=latest.papers %}</div></section>{% endif %}
 {% assign notes = site.reviews | where_exp: "item", "item.url != '/reviews/review-template/'" | sort: 'date' | reverse %}
 {% if notes.size > 0 %}<section class="band"><header><h2>Recent reviews</h2></header><div class="band-body">{% for note in notes limit:3 %}<p><a href="{{ note.url }}">{{ note.title | escape }}</a></p>{% endfor %}</div></section>{% endif %}

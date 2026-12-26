@@ -4,13 +4,14 @@
   <li>
     <a class="key" href="{{ p.url }}">{{ p.id }}</a>
     <div>
-      <a class="title" href="{{ p.url }}">{{ p.title }}</a>
+      <a class="title" href="{{ p.url }}">{{ p.title | escape }}</a>
       <p class="meta">
-        {% if p.authors.size > 3 %}{{ p.authors | slice: 0, 3 | join: ", " }} et al.{% else %}{{ p.authors | join: ", " }}{% endif %}
+        {% if p.authors.size > 3 %}{{ p.authors | slice: 0, 3 | join: ", " | escape }} et al.{% else %}{{ p.authors | join: ", " | escape }}{% endif %}
       </p>
-      {% if p.summary %}<p class="note">{{ p.summary }}</p>{% endif %}
-      <p class="meta"><a href="{{ p.pdf }}">PDF</a>, {{ p.categories | join: ", " }}</p>
+      {% if p.summary %}<p class="note">{{ p.summary | escape }}</p>{% endif %}
+      <p class="meta"><a href="{{ p.pdf }}">PDF</a>, {{ p.categories | join: ", " | escape }}</p>
     </div>
   </li>
   {% endfor %}
 </ol>
+

@@ -1,0 +1,5 @@
+{% assign digest_days = "" | split: "," %}
+{% for pair in site.data.digest_days %}
+  {% assign digest_days = digest_days | push: pair[1] %}
+{% endfor %}
+{% assign digest_days = digest_days | sort: 'date' | reverse | slice: 0, 120 %}
