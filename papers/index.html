@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Paper digest · Sehyun Oh</title>
+<style>
+body{margin:12vh auto;max-width:36rem;padding:24px;color:#1b2639;font:16px/1.6 system-ui,sans-serif}
+h1{font:38px Georgia,serif}a{color:#245dde}p{color:#52627b}
+</style></head>
+<body><main>
+<h1>Paper digest</h1>
+<p>Sign in to GitHub with an account that has access to the private digest.</p>
+<a id="open" href="https://github.com/sehyunphy/paper-digest/blob/main/site/data/private-links/keywords.md">Manage keywords</a>
+<p><a href="/arxiv/">Public arXiv picks</a></p>
+</main>
+<script>
+function followDigestLink() {
+  const params = new URLSearchParams(location.search);
+  const date = params.get("date") || "";
+  const fragment = location.hash.slice(1);
+  const article = params.get("translate") || (fragment.startsWith("ko-") ? fragment.slice(3) : "");
+  const link = document.getElementById("open");
+  const base = "https://github.com/sehyunphy/paper-digest/blob/main/site/data/private-links/";
+  let path = "keywords.md";
+  if (fragment !== "settings" && params.get("panel") !== "settings" && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    const valid = /^\d{4}\.\d{4,5}$/.test(article);
+    path = date + "/" + (valid ? article : "README") + ".md";
+    link.textContent = valid ? "Open Korean summary" : "Open reading list";
+  }
+  link.href = base + path;
+  if (date || fragment || params.has("panel")) location.replace(link.href);
+}
+followDigestLink();
+window.addEventListener("hashchange",followDigestLink);
+</script></body></html>
