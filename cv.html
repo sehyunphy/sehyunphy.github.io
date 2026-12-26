@@ -1,0 +1,8 @@
+---
+layout: default
+title: Curriculum Vitae
+permalink: /cv/
+---
+<section class="page-head"><h1>Sehyun Oh</h1><p>{{ site.owner.byline }}</p><a href="mailto:{{ site.owner.email }}">{{ site.owner.email }}</a> · <button class="print" onclick="window.print()">Print / Save PDF</button></section>
+{% include career.html %}
+<section class="band"><header><h2>Publications</h2></header><div class="band-body">{% for p in site.data.publications %}<p>{{ p.authors }} <a href="{{ p.url | escape }}">{{ p.title }}</a>. <em>{{ p.venue }}</em> ({{ p.year }}).</p>{% endfor %}</div></section>

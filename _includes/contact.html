@@ -1,0 +1,12 @@
+<div class="contacts">{% for l in site.links %}
+{% case l.label %}
+{% when 'Email' %}{% assign icon = 'fa-regular fa-envelope' %}
+{% when 'CV' %}{% assign icon = 'fa-regular fa-file-lines' %}
+{% when 'Google Scholar' %}{% assign icon = 'fa-brands fa-google-scholar' %}
+{% when 'GitHub' %}{% assign icon = 'fa-brands fa-github' %}
+{% when 'ORCID' %}{% assign icon = 'fa-brands fa-orcid' %}
+{% when 'LinkedIn' %}{% assign icon = 'fa-brands fa-linkedin' %}
+{% else %}{% assign icon = 'fa-solid fa-link' %}
+{% endcase %}
+<a href="{{ l.url | relative_url | escape }}"><i class="{{ icon }}" aria-hidden="true"></i>{{ l.label }}</a>
+{% endfor %}</div>

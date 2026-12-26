@@ -1,0 +1,50 @@
+/* Campus backdrop and academic profile */
+:root{color-scheme:light;--paper:#fff;--ink:#202633;--muted:#535c69;--rule:#dddfe4;--accent:#800028;--code-bg:#f1f2f4}
+body{background:#213244}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(95deg,rgba(9,19,36,.93),rgba(12,27,46,.73) 45%,rgba(8,19,36,.27)),url("https://upload.wikimedia.org/wikipedia/commons/f/fc/Alex_MacLean_2005_campus_with_cityscape.jpg") center/cover,url("/assets/identity/campus.jpg") center/cover}
+.wrap{background:#fff;margin:2.5rem auto;box-shadow:0 16px 70px #07121d38}
+.home .wrap{background:none;margin-top:0;box-shadow:none}
+.home .masthead,.cover{color:white}
+.home .masthead{border-color:#ffffff57}
+.home .masthead a{color:#fff}
+.home .nav a[aria-current],.home .masthead a:hover{border-color:#f1bb9f;text-decoration:underline;text-underline-offset:7px}
+.cover{display:grid;grid-template-columns:1fr 30%;align-items:center;gap:5%;padding:clamp(2.8rem,6vw,5.5rem) 0}
+.cover h1{font:500 clamp(4rem,7vw,6.1rem)/1.12 var(--serif);letter-spacing:-.05em;margin:.5rem 0}
+.kicker{font:500 .82rem var(--sans);letter-spacing:.19em;text-transform:uppercase;margin:0;color:#ffe2cd}
+.role{font:400 clamp(1rem,1.5vw,1.25rem)/1.6 var(--sans);margin:0}
+.motto{font:italic 1.38rem/1.4 var(--serif);margin:1.75rem 0;color:#ffe2cd}
+.profile{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border:5px solid #fff;border-radius:3px;box-shadow:0 14px 36px #05101c55}
+.contacts{display:flex;flex-wrap:wrap;gap:.85rem 1.25rem;font:500 .95rem var(--sans)}
+.contacts a{display:inline-flex;align-items:center;gap:.42rem;text-decoration:none}
+.contacts i{font-size:1.15rem}
+.cover a:hover{color:#ffe2cd;text-decoration:underline}
+.home .band,.home .footer{background:#fff;margin:0 calc(-1 * clamp(1.25rem,4vw,3rem));padding-inline:clamp(1.25rem,4vw,3rem)}
+.home .band:first-of-type,.cover+.band{border-radius:8px 8px 0 0}
+.band>header h2{color:var(--accent)}
+.schools article{display:grid;grid-template-columns:4rem 1fr;align-items:center;gap:1.3rem}
+.schools img,.pme{width:4rem;height:4rem;object-fit:contain;display:block}
+.pme{float:right;margin-left:.7rem}
+.schools i{text-align:center;font-size:1.9rem;color:#6b7788}
+.band article+article{border-top:1px solid var(--rule);padding-top:1.35rem;margin-top:1.35rem}
+.band h3,.journal h2{font:600 1.26rem/1.32 var(--serif);margin:.3rem 0}
+.band small,.journal time{font:500 .86rem var(--sans);color:var(--accent)}
+.honors{margin:0;padding-left:1.15rem}
+.honors li+li{margin-top:.55rem}
+.honors li::marker{color:var(--accent)}
+.journal{max-width:44rem;margin:auto;padding:2rem 0}
+.journal img{width:100%;height:auto;margin:1rem 0}
+.journal article+article{margin-top:3rem}
+@media(max-width:760px){
+.wrap{margin:0 auto}
+.home .masthead .nav,.masthead .nav{font-size:.88rem;gap:.6rem .94rem}
+.cover{grid-template-columns:1fr;gap:1.7rem;text-align:center;padding:2rem 0 2.5rem}
+.profile{grid-row:1;width:clamp(145px,42vw,210px);justify-self:center}
+.cover h1{font-size:3.55rem}
+.cover .contacts{justify-content:center}
+.motto{font-size:1.15rem;margin:1.25rem 0}
+.role{font-size:.98rem}
+body:before{background:linear-gradient(#091c3380,#071727ed),url("/assets/identity/campus.jpg") center/cover}
+.schools article{grid-template-columns:3rem 1fr;gap:.85rem}
+.schools img{width:3rem;height:3rem}
+}
+@media print{body:before,.masthead,.footer,.print{display:none}body,.wrap{background:white;box-shadow:none;margin:0;padding:0;font-size:10pt}.band{padding:1rem 0}.band article{break-inside:avoid}}

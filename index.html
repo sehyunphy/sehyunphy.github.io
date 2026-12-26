@@ -3,69 +3,19 @@ layout: default
 title: About
 ---
 {% assign o = site.owner %}
-<section class="hero">
-  <div>
-    <h1 class="statement">{{ o.statement }}</h1>
-    <p class="byline">{{ o.byline }}</p>
-    <p class="links">
-      {% for l in site.links %}<a href="{{ l.url | relative_url }}">{{ l.label }}</a>{% endfor %}
-    </p>
-  </div>
-  {% if o.photo %}<img class="portrait" src="{{ o.photo | relative_url }}" alt="Portrait of {{ o.name }}">{% endif %}
+<section class="cover">
+<div>
+<p class="kicker">University of Chicago</p>
+<h1>{{ o.name }}</h1>
+<p class="role">PhD student in Quantum Science and Engineering<br>Pritzker School of Molecular Engineering</p>
+<p class="motto">{{ o.motto }}</p>
+{% include contact.html %}
+</div>
+<img class="profile" fetchpriority="high" src="{{ o.photo }}" alt="Sehyun Oh in Chicago">
 </section>
-
-{% if o.bio %}
-<section class="band" aria-labelledby="about">
-  <header><h2 id="about">About</h2></header>
-  <div class="band-body prose">{{ o.bio | markdownify }}</div>
-</section>
-{% endif %}
-
-{% assign latest = site.data.daily_papers | first %}
-<section class="band" aria-labelledby="arxiv">
-  <header>
-    <h2 id="arxiv">From the arXiv</h2><p><a href="{{ '/arxiv/' | relative_url }}">Research map ↗</a></p>
-    {% if latest %}
-    <p>{{ latest.papers.size }} picks from {{ latest.scanned }} new papers, {{ latest.date | date: "%B %-d" }}.</p>
-    <p>Chosen each weekday by an automated reader tuned to my research.</p>
-    <p><a href="{{ '/arxiv/' | relative_url }}">All picks</a></p>
-    {% endif %}
-  </header>
-  <div class="band-body">
-    {% if latest %}
-      {% include paper-list.html papers=latest.papers %}
-    {% else %}
-      <p class="empty">The first picks appear here after the next weekday run, around 9:10 AM Chicago time.</p>
-    {% endif %}
-  </div>
-</section>
-
-{% assign reviews = site.reviews | where_exp: "item", "item.url != '/reviews/review-template/'" | sort: "date" | reverse %}
-<section class="band" aria-labelledby="reviews">
-  <header>
-    <h2 id="reviews">Reviews</h2>
-    <p>Notes on papers I have read closely.</p>
-    <p><a href="{{ '/reviews/' | relative_url }}">All reviews &amp; PDFs ↗</a></p>
-  </header>
-  <div class="band-body">
-    {% if reviews.size > 0 %}
-    <ol class="hang hang-date" role="list">
-      {% for r in reviews limit: 3 %}
-      <li>
-        <span class="key">{{ r.date | date: "%Y-%m-%d" }}</span>
-        <div>
-          <a class="title" href="{{ r.url | relative_url }}">{{ r.title }}</a>
-          {% if r.summary %}<p class="note">{{ r.summary }}</p>{% endif %}
-        </div>
-      </li>
-      {% endfor %}
-    </ol>
-    {% else %}
-      <p class="empty"><a href="{{ '/reviews/' | relative_url }}">Browse topical reviews</a></p>
-    {% endif %}
-  </div>
-</section>
-
+<section class="band"><header><h2>About</h2></header>
+<div class="band-body prose">{{ o.bio | markdownify }}</div></section>
+{% include career.html %}
 {% if site.data.publications and site.data.publications.size > 0 %}
 <section class="band" aria-labelledby="publications">
   <header><h2 id="publications">Publications</h2></header>
@@ -85,3 +35,9 @@ title: About
   </div>
 </section>
 {% endif %}
+
+<section class="band"><header><h2>Reading &amp; writing</h2></header><div class="band-body contacts"><a href="/arxiv/"><i class="fa-solid fa-diagram-project"></i>arXiv picks &amp; map</a><a href="/reviews/"><i class="fa-solid fa-book-open"></i>Reviews</a><a href="/blog/"><i class="fa-solid fa-camera"></i>Blog</a></div></section>
+{% assign latest = site.data.daily_papers | first %}
+{% if latest %}<section class="band"><header><h2>Latest picks</h2><p>{{ latest.date | date: "%B %-d, %Y" }}</p></header><div class="band-body">{% include paper-list.html papers=latest.papers %}</div></section>{% endif %}
+{% assign notes = site.reviews | where_exp: "item", "item.url != '/reviews/review-template/'" | sort: 'date' | reverse %}
+{% if notes.size > 0 %}<section class="band"><header><h2>Recent reviews</h2></header><div class="band-body">{% for note in notes limit:3 %}<p><a href="{{ note.url }}">{{ note.title | escape }}</a></p>{% endfor %}</div></section>{% endif %}

@@ -1,12 +1,17 @@
 # ─────────────────────────────────────────────
 # Site settings. Edit the values below; the site rebuilds automatically after you commit.
 # ─────────────────────────────────────────────
+url: https://sehyunphy.github.io
 title: Sehyun Oh
-description: Quantum materials, ultrafast spectroscopy, and light–matter interactions.
+timezone: America/Chicago
+plugins:
+  - jekyll-sitemap
+description: Sehyun Oh, PhD student at the University of Chicago studying ultrafast dynamics in quantum materials with trARPES and time-resolved X-ray diffraction.
 
 owner:
   name: Sehyun Oh
   # One sentence about what you study. This becomes the large headline on the home page.
+  motto: Find something to be grateful for every day.
   statement: I explore how light can reveal and control quantum states of matter.
   # Shown under the headline
   byline: PhD Student in Quantum Science and Engineering, University of Chicago
@@ -33,7 +38,7 @@ links:
   - label: Email
     url: mailto:hermannoh@uchicago.edu
   - label: CV
-    url: /files/261226_CV_SehyunOh.pdf
+    url: /cv/
   - label: Google Scholar
     url: https://scholar.google.com/citations?user=ci_nq5wAAAAJ&hl=en
   - label: GitHub

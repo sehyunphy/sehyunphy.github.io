@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sehyunphy.github.io/sitemap.xml
