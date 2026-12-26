@@ -13,7 +13,7 @@
   <style>.masthead,.masthead .nav{flex-wrap:wrap}.masthead .nav{display:flex;gap: .6rem 1.2rem}</style>
   {% include metrics.html %}
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-  <link rel="stylesheet" href="/assets/css/profile.css">
+  <link rel="stylesheet" href="/assets/css/profile.css?v={{ site.time | date: "%s" }}">
   <link rel="canonical" href="{{ page.url | absolute_url | escape }}">
   <meta property="og:title" content="{{ page.title | escape }} · Sehyun Oh">
   <meta property="og:image" content="{{ site.owner.photo | absolute_url }}">
