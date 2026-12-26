@@ -21,9 +21,13 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
 .home .band,.home .footer{background:#fff;margin:0 calc(-1 * clamp(1.25rem,4vw,3rem));padding-inline:clamp(1.25rem,4vw,3rem)}
 .home .band:first-of-type,.cover+.band{border-radius:8px 8px 0 0}
 .band>header h2{color:var(--accent)}
-.schools article{display:grid;grid-template-columns:4rem 1fr;align-items:center;gap:1.3rem}
-.schools img,.pme{width:4rem;height:4rem;object-fit:contain;display:block}
-.pme{float:right;margin-left:.7rem}
+.schools article,.history article{display:grid;grid-template-columns:4rem 1fr;align-items:center;gap:1.3rem}
+.schools img,.history img{width:4rem;height:4rem;object-fit:contain;display:block}
+.history article{align-items:start}
+.history article>a{margin-top:.2rem}
+.schools img.sasa-mark{width:5.3rem;margin-left:-.65rem}
+.history img[src$="purdue.png"]{width:5rem;margin-left:-.5rem}
+.honors small{color:var(--muted)}
 .schools i{text-align:center;font-size:1.9rem;color:#6b7788}
 .band article+article{border-top:1px solid var(--rule);padding-top:1.35rem;margin-top:1.35rem}
 .band h3,.journal h2{font:600 1.26rem/1.32 var(--serif);margin:.3rem 0}
@@ -44,7 +48,8 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
 .motto{font-size:1.15rem;margin:1.25rem 0}
 .role{font-size:.98rem}
 body:before{background:linear-gradient(#091c3380,#071727ed),url("/assets/identity/campus.jpg") center/cover}
-.schools article{grid-template-columns:3rem 1fr;gap:.85rem}
-.schools img{width:3rem;height:3rem}
+.schools article,.history article{grid-template-columns:3rem 1fr;gap:.85rem}
+.schools img,.history img{width:3rem;height:3rem}
+.schools img.sasa-mark,.history img[src$="purdue.png"]{width:3.7rem;margin-left:-.35rem}
 }
 @media print{body:before,.masthead,.footer,.print{display:none}body,.wrap{background:white;box-shadow:none;margin:0;padding:0;font-size:10pt}.band{padding:1rem 0}.band article{break-inside:avoid}}
