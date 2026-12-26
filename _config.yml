@@ -12,7 +12,7 @@ owner:
   byline: PhD student, University of Chicago
   email: hermannoh@uchicago.edu
   # Optional portrait: upload a photo to assets/img/ and put its path here, e.g. /assets/img/me.jpg
-  photo:
+  photo: /assets/261226_ProfilePhoto_SehyunOh.jpg
   # Short bio in Markdown, shown in the "About" section on the home page
   bio: |
     I am a PhD student at the University of Chicago. Replace this paragraph with a few
