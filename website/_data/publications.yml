@@ -1,0 +1,9 @@
+# Your publications, newest first. Delete the leading "# " on each line to use the example.
+# Fields: year, title, authors, venue, url (optional), note (optional)
+#
+# - year: 2026
+#   title: "Title of the paper"
+#   authors: "S. Oh, A. Coauthor, and B. Advisor"
+#   venue: "Physical Review B 110, 012345"
+#   url: https://doi.org/...
+#   note: "Selected as Editors' Suggestion"

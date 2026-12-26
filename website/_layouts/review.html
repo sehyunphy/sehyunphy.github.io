@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<article class="review">
+  <header class="review-head">
+    <p class="crumb"><a href="{{ '/reviews/' | relative_url }}">Reviews</a></p>
+    <h1>{{ page.title }}</h1>
+    {% if page.summary %}<p class="lede">{{ page.summary }}</p>{% endif %}
+    <dl class="paper">
+      {% if page.paper %}
+      <dt>Paper</dt>
+      <dd>{% if page.link %}<a href="{{ page.link }}">{{ page.paper }}</a>{% else %}{{ page.paper }}{% endif %}</dd>
+      {% endif %}
+      {% if page.authors %}<dt>Authors</dt><dd>{{ page.authors }}</dd>{% endif %}
+      <dt>Written</dt><dd>{{ page.date | date: "%B %-d, %Y" }}</dd>
+      {% if page.tags.size > 0 %}<dt>Topics</dt><dd>{{ page.tags | join: ", " }}</dd>{% endif %}
+    </dl>
+  </header>
+  <div class="prose">
+    {{ content }}
+  </div>
+</article>

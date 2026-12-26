@@ -1,0 +1,52 @@
+# ─────────────────────────────────────────────
+# Site settings. Edit the values below; the site rebuilds automatically after you commit.
+# ─────────────────────────────────────────────
+title: Sehyun Oh
+description: Research, reading notes, and daily arXiv picks.
+
+owner:
+  name: Sehyun Oh
+  # One sentence about what you study. This becomes the large headline on the home page.
+  statement: I study how light reshapes electronic states in quantum materials.
+  # Shown under the headline
+  byline: PhD student, University of Chicago
+  email: your.id@uchicago.edu
+  # Optional portrait: upload a photo to assets/img/ and put its path here, e.g. /assets/img/me.jpg
+  photo:
+  # Short bio in Markdown, shown in the "About" section on the home page
+  bio: |
+    I am a PhD student at the University of Chicago. Replace this paragraph with a few
+    sentences about your research questions, the techniques you use, and what you are
+    working on now.
+
+# Links shown under the headline. Remove any you don't use.
+links:
+  - label: Email
+    url: mailto:your.id@uchicago.edu
+  - label: CV
+    url: /files/cv.pdf            # upload cv.pdf to the files/ folder
+  - label: Google Scholar
+    url: https://scholar.google.com/
+  - label: GitHub
+    url: https://github.com/sehyunphy
+
+# ─────────────────────────────────────────────
+# Build settings (no need to change)
+# ─────────────────────────────────────────────
+collections:
+  reviews:
+    output: true
+    permalink: /reviews/:title/
+
+defaults:
+  - scope:
+      path: ""
+      type: reviews
+    values:
+      layout: review
+
+kramdown:
+  math_engine: mathjax   # outputs \( \) / \[ \]; rendered by KaTeX in the browser
+
+exclude:
+  - README.md

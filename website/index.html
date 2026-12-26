@@ -1,0 +1,87 @@
+---
+layout: default
+title: About
+---
+{% assign o = site.owner %}
+<section class="hero">
+  <div>
+    <h1 class="statement">{{ o.statement }}</h1>
+    <p class="byline">{{ o.byline }}</p>
+    <p class="links">
+      {% for l in site.links %}<a href="{{ l.url | relative_url }}">{{ l.label }}</a>{% endfor %}
+    </p>
+  </div>
+  {% if o.photo %}<img class="portrait" src="{{ o.photo | relative_url }}" alt="Portrait of {{ o.name }}">{% endif %}
+</section>
+
+{% if o.bio %}
+<section class="band" aria-labelledby="about">
+  <header><h2 id="about">About</h2></header>
+  <div class="band-body prose">{{ o.bio | markdownify }}</div>
+</section>
+{% endif %}
+
+{% assign latest = site.data.daily_papers | first %}
+<section class="band" aria-labelledby="arxiv">
+  <header>
+    <h2 id="arxiv">From the arXiv</h2>
+    {% if latest %}
+    <p>{{ latest.papers.size }} picks from {{ latest.scanned }} new papers, {{ latest.date | date: "%B %-d" }}.</p>
+    <p>Chosen each weekday by an automated reader tuned to my research.</p>
+    <p><a href="{{ '/arxiv/' | relative_url }}">All picks</a></p>
+    {% endif %}
+  </header>
+  <div class="band-body">
+    {% if latest %}
+      {% include paper-list.html papers=latest.papers %}
+    {% else %}
+      <p class="empty">The first picks appear here after the next weekday run, around 9:10 AM Chicago time.</p>
+    {% endif %}
+  </div>
+</section>
+
+{% assign reviews = site.reviews | sort: "date" | reverse %}
+<section class="band" aria-labelledby="reviews">
+  <header>
+    <h2 id="reviews">Reviews</h2>
+    <p>Notes on papers I have read closely.</p>
+    {% if reviews.size > 3 %}<p><a href="{{ '/reviews/' | relative_url }}">All reviews</a></p>{% endif %}
+  </header>
+  <div class="band-body">
+    {% if reviews.size > 0 %}
+    <ol class="hang hang-date" role="list">
+      {% for r in reviews limit: 3 %}
+      <li>
+        <span class="key">{{ r.date | date: "%Y-%m-%d" }}</span>
+        <div>
+          <a class="title" href="{{ r.url | relative_url }}">{{ r.title }}</a>
+          {% if r.summary %}<p class="note">{{ r.summary }}</p>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+    {% else %}
+      <p class="empty">No reviews yet.</p>
+    {% endif %}
+  </div>
+</section>
+
+{% if site.data.publications and site.data.publications.size > 0 %}
+<section class="band" aria-labelledby="publications">
+  <header><h2 id="publications">Publications</h2></header>
+  <div class="band-body">
+    <ol class="hang hang-year" role="list">
+      {% for pub in site.data.publications %}
+      <li>
+        <span class="key">{{ pub.year }}</span>
+        <div>
+          {% if pub.url %}<a class="title" href="{{ pub.url }}">{{ pub.title }}</a>{% else %}<span class="title">{{ pub.title }}</span>{% endif %}
+          <p class="meta">{{ pub.authors }}</p>
+          <p class="meta"><em>{{ pub.venue }}</em>{% if pub.note %}, {{ pub.note }}{% endif %}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endif %}

@@ -1,0 +1,31 @@
+---
+layout: default
+title: Reviews
+permalink: /reviews/
+---
+<section class="page-head">
+  <h1>Reviews</h1>
+  <p>Notes on papers I have read closely: what they claim, how they show it, and what I would ask the authors.</p>
+</section>
+
+{% assign reviews = site.reviews | sort: "date" | reverse %}
+{% if reviews.size > 0 %}
+<section class="band band-flush">
+  <div class="band-body band-wide">
+    <ol class="hang hang-date" role="list">
+      {% for r in reviews %}
+      <li>
+        <span class="key">{{ r.date | date: "%Y-%m-%d" }}</span>
+        <div>
+          <a class="title" href="{{ r.url | relative_url }}">{{ r.title }}</a>
+          {% if r.paper %}<p class="meta">On {{ r.paper }}{% if r.authors %}, {{ r.authors }}{% endif %}</p>{% endif %}
+          {% if r.summary %}<p class="note">{{ r.summary }}</p>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% else %}
+  <p class="empty">No reviews yet.</p>
+{% endif %}

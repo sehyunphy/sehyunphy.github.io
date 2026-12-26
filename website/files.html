@@ -1,0 +1,31 @@
+---
+layout: default
+title: Files
+permalink: /files/
+---
+<section class="page-head">
+  <h1>Files</h1>
+  <p>CV, slides, posters, and notes.</p>
+</section>
+
+{% assign files = site.static_files | where_exp: "f", "f.path contains '/files/'" | sort: "path" %}
+{% if files.size > 0 %}
+<section class="band band-flush">
+  <div class="band-body band-wide">
+    <ol class="hang hang-file" role="list">
+      {% for f in files %}
+      {% assign folder = f.path | remove_first: "/files/" | split: "/" %}
+      <li>
+        <span class="key">{{ f.extname | remove: "." | downcase }}</span>
+        <div>
+          <a class="title" href="{{ f.path | relative_url }}">{{ f.basename | replace: "-", " " | replace: "_", " " }}</a>
+          {% if folder.size > 1 %}<p class="meta">{{ folder | pop | join: " / " }}</p>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% else %}
+  <p class="empty">No files yet.</p>
+{% endif %}

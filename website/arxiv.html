@@ -1,0 +1,25 @@
+---
+layout: default
+title: arXiv picks
+permalink: /arxiv/
+---
+<section class="page-head">
+  <h1>arXiv picks</h1>
+  <p>Every weekday, an automated reader scores the new submissions in my areas against my research interests and keeps the few most relevant. Summaries are machine-written; the abstracts are the source of truth.</p>
+</section>
+
+{% if site.data.daily_papers.size > 0 %}
+  {% for day in site.data.daily_papers %}
+  <section class="band" aria-label="{{ day.date | date: '%B %-d, %Y' }}">
+    <header>
+      <h2>{{ day.date | date: "%B %-d, %Y" }}</h2>
+      <p>{{ day.papers.size }} of {{ day.scanned }} new papers{% if day.categories %} in {{ day.categories | join: ", " }}{% endif %}.</p>
+    </header>
+    <div class="band-body">
+      {% include paper-list.html papers=day.papers %}
+    </div>
+  </section>
+  {% endfor %}
+{% else %}
+  <p class="empty">The first picks appear here after the next weekday run, around 9:10 AM Chicago time.</p>
+{% endif %}
