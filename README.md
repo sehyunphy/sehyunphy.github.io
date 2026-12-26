@@ -63,3 +63,9 @@ The shared layout is in _layouts/default.html. Styles are in assets/css/site.css
 - [Chicago shield](https://math.uchicago.edu/~amathew/shield2.jpg), [PME mark](https://pme.uchicago.edu/sites/default/files/2021-03/PME_Logo_600_0.jpg), and [SNU emblem](https://snu-health.kr/_app/immutable/assets/snu.DIHo2T3z.webp) identify academic affiliations. This is a personal website.
 
 - [SASA emblem](https://github.com/hbjk0305/hbjk0305.github.io/blob/9551e34da1b1b9faf2243652008f96fb160c7f3c/assets/images/badges/sasa_logo.png) and [Purdue University logo](https://images.squarespace-cdn.com/content/v1/5db0b690c4990258f8f6d042/361ebc0a-8c7b-4879-a5a5-313a012a202c/purdue.png) identify education and internship affiliations.
+
+## Publishing from the site
+
+Open **Admin Access** in the footer. The public draft helper keeps text and previews in the current tab. It never asks for a password or access token. GitHub authenticates users and enforces repository permissions. Only accounts with write access can publish directly to main.
+
+For a blog post or written review, use the copy button and paste into the GitHub editor, or download the Markdown file and follow the upload link. If attaching a blog photo, upload it first under assets/blog with the same filename. For PDF reviews and other files, use the corresponding upload link. Confirm public release with Commit changes in GitHub. Changes appear after Pages rebuilds.

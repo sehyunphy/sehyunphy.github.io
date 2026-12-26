@@ -1,0 +1,39 @@
+---
+layout: null
+permalink: /admin/
+sitemap: false
+---
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src blob:; base-uri 'none'; form-action 'none'">
+<title>Admin Access · Sehyun Oh</title>
+<link rel="stylesheet" href="/assets/admin/studio.css">
+<script defer src="/assets/admin/draft.js"></script></head>
+<body>
+<header><a href="/">← Sehyun Oh</a><a href="https://github.com/sehyunphy/sehyunphy.github.io" target="_blank" rel="noopener">GitHub ↗</a></header>
+<main><section>
+<p class="label">SEHYUNPHY.GITHUB.IO</p><h1>Admin Access</h1>
+<p>Draft locally on this device. GitHub handles sign-in and checks write access before publishing. This page is public and has no access to your account.</p>
+<div class="split"><div>
+<label for="kind">New entry</label>
+<select id="kind"><option value="blog">Blog post</option><option value="review">Written review</option><option value="pdf">PDF review</option><option value="file">Files</option></select>
+<div id="writing">
+<label for="title">Title</label><input id="title" maxlength="140" placeholder="Give your entry a title">
+<label for="body">Text · Markdown</label>
+<textarea id="body" rows="9" placeholder="Write in English or Korean…"></textarea>
+<div id="photo"><label for="uploads">Cover photo · optional</label>
+<input id="uploads" type="file" accept="image/jpeg,image/png,image/webp">
+<p id="photoHelp" class="muted" hidden>Upload the same photo first, keeping its filename. Check location metadata before publishing.</p>
+<a href="https://github.com/sehyunphy/sehyunphy.github.io/upload/main/assets/blog" target="_blank" rel="noopener" id="photoLink" hidden>Upload photo on GitHub ↗</a></div>
+</div></div>
+<aside><p class="label">LOCAL PREVIEW · <span id="date"></span></p><h2 id="heading"></h2><div id="pictures"></div><p id="copy"></p></aside></div>
+<p class="notice" id="guide"></p>
+<div id="actions"><button id="prepare" class="primary">Copy draft &amp; open GitHub ↗</button> <button id="save">Download Markdown</button></div>
+<a id="upload" target="_blank" rel="noopener" hidden>Upload on GitHub ↗</a>
+<p id="notice" role="status"></p>
+<p class="muted">Choose Commit changes on GitHub to publish publicly. GitHub Pages rebuilds after each commit. Unsaved drafts disappear when you close this tab.</p>
+</section></main></body></html>
