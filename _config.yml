@@ -63,3 +63,6 @@ kramdown:
 
 exclude:
   - README.md
+
+# Umami Cloud public website ID only. Leave empty to disable analytics.
+umami_website_id: ""

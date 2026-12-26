@@ -24,7 +24,7 @@ title: About
 {% assign latest = site.data.daily_papers | first %}
 <section class="band" aria-labelledby="arxiv">
   <header>
-    <h2 id="arxiv">From the arXiv</h2>
+    <h2 id="arxiv">From the arXiv</h2><p><a href="{{ '/arxiv/' | relative_url }}">Research map ↗</a></p>
     {% if latest %}
     <p>{{ latest.papers.size }} picks from {{ latest.scanned }} new papers, {{ latest.date | date: "%B %-d" }}.</p>
     <p>Chosen each weekday by an automated reader tuned to my research.</p>
@@ -40,12 +40,12 @@ title: About
   </div>
 </section>
 
-{% assign reviews = site.reviews | sort: "date" | reverse %}
+{% assign reviews = site.reviews | where_exp: "item", "item.url != '/reviews/review-template/'" | sort: "date" | reverse %}
 <section class="band" aria-labelledby="reviews">
   <header>
     <h2 id="reviews">Reviews</h2>
     <p>Notes on papers I have read closely.</p>
-    {% if reviews.size > 3 %}<p><a href="{{ '/reviews/' | relative_url }}">All reviews</a></p>{% endif %}
+    <p><a href="{{ '/reviews/' | relative_url }}">All reviews &amp; PDFs ↗</a></p>
   </header>
   <div class="band-body">
     {% if reviews.size > 0 %}
@@ -61,7 +61,7 @@ title: About
       {% endfor %}
     </ol>
     {% else %}
-      <p class="empty">No reviews yet.</p>
+      <p class="empty"><a href="{{ '/reviews/' | relative_url }}">Browse topical reviews</a></p>
     {% endif %}
   </div>
 </section>

@@ -1,0 +1,17 @@
+---
+layout: default
+title: Publications
+permalink: /publications/
+---
+<section class="page-head"><h1>Publications</h1>
+<p><a href="https://scholar.google.com/citations?user=ci_nq5wAAAAJ">Google Scholar ↗</a> · <a href="https://orcid.org/0009-0002-2804-9140">ORCID ↗</a></p></section>
+{% for pub in site.data.publications %}
+<section class="band">
+<header><h2>{{ pub.year }}</h2></header>
+<div class="band-body">
+<h2>{% if pub.url %}<a href="{{ pub.url | escape }}">{{ pub.title | escape }} ↗</a>{% else %}{{ pub.title | escape }}{% endif %}</h2>
+<p>{{ pub.authors | escape | replace: 'Sehyun Oh', '<strong>Sehyun Oh</strong>' }}</p>
+<p class="meta"><em>{{ pub.venue | escape }}</em> · {{ pub.note | escape }}</p>
+{% if pub.pdf %}<a href="{{ pub.pdf | relative_url | escape }}">PDF</a>{% endif %}
+</div></section>
+{% endfor %}

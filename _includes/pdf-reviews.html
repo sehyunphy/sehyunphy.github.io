@@ -1,0 +1,14 @@
+{% assign pdfs = site.static_files | sort: 'name' | reverse %}
+{% for file in pdfs %}
+{% assign ext = file.extname | downcase %}
+{% assign folder = file.path | slice: 0, 13 %}
+{% if folder == '/review-pdfs/' and ext == '.pdf' %}
+{% assign caption = file.name | remove: file.extname | replace: '_', ' ' | escape %}
+<section class="band"><header><h2>PDF review</h2></header>
+<div class="band-body">
+<details><summary style="cursor:pointer;font-size:1.2em">{{ caption }}</summary>
+<p><a href="{{ file.path | relative_url | escape }}" target="_blank" rel="noopener">Open PDF in a new tab ↗</a></p>
+<iframe loading="lazy" title="{{ caption }}" style="border:0;width:100%;height:72vh" src="{{ file.path | relative_url | escape }}"></iframe>
+</details></div></section>
+{% endif %}
+{% endfor %}

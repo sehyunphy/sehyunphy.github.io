@@ -1,0 +1,21 @@
+<section class="atlas" aria-label="Research map">
+<style>
+.atlas{margin:2rem 0;border-block:1px solid #b9c9c7;padding:1.4rem 0;font:15px/1.55 "Instrument Sans",sans-serif;color:#203845}
+.atlas header,.atlas .bar{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
+.atlas h2{font:500 2rem Spectral,serif;margin:0 auto 0 0}
+.atlas button,.atlas select,.atlas input{background:white;font:inherit;color:inherit;padding:.35rem .65rem;border:1px solid #b5c8ca;border-radius:6px;max-width:100%}
+.atlas button{cursor:pointer}.atlas button:hover{background:#e1f2ef}
+.atlas svg{width:100%;height:clamp(380px,55vh,610px);display:block;background:radial-gradient(#d7e3e4 .8px,transparent 1px) 0 0/19px 19px,#f7faf9;touch-action:none;cursor:grab;margin:1rem 0}
+.atlas text{font:13px "Instrument Sans",sans-serif;paint-order:stroke;stroke:#f7faf9;stroke-width:4px;stroke-linejoin:round;user-select:none}
+.atlas g[role]{cursor:pointer}.atlas g[role]:focus circle{stroke:#172934;stroke-width:3}
+.atlas output{display:block;min-height:4em;overflow-wrap:anywhere}
+</style>
+<header><h2>Research map</h2><span id="count"></span></header>
+<p>Each dot is a paper. Lines join papers with shared topics or title terms. Drag dots or the background, zoom in and select a paper to read it.</p>
+<div class="bar"><select aria-label="Topic"></select><input type="search" placeholder="Title, author or year" aria-label="Search papers">
+<button aria-label="Zoom out">−</button><button aria-label="Zoom in">+</button><button>Reset</button></div>
+<svg aria-label="Interactive paper network"></svg>
+<output aria-live="polite"></output>
+<div hidden id="digest">{{ site.data.daily_papers | jsonify | escape }}</div>
+<script src="{{ '/assets/js/atlas.js' | relative_url }}" defer></script>
+</section>

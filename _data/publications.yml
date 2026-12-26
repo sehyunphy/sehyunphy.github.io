@@ -7,3 +7,10 @@
 #   venue: "Physical Review B 110, 012345"
 #   url: https://doi.org/...
 #   note: "Selected as Editors' Suggestion"
+
+- year: 2026
+  title: Monolayer van der Waals kagome lattice for high-temperature flat-band physics
+  authors: H. Bong, C. Won, S. Lee, S. Oh, P. X. Nguyen, R. Chaturvedi, Sehyun Oh et al.
+  venue: Nature Physics
+  note: "15 October 2026"
+  url: https://doi.org/10.1038/s41567-026-03492-0

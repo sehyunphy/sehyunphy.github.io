@@ -100,3 +100,10 @@ website:
 3. 실행이 끝나고 1~2분 뒤 사이트의 arXiv picks에 논문이 올라와요.
 
 토큰이 만료되면 사이트 업데이트만 멈추고 메일은 계속 와요. GitHub에서 만료 전에 알림 메일을 보내주니, 그때 새 토큰을 만들어 `SITE_TOKEN`을 바꿔주면 돼요.
+
+## 연구 페이지 관리
+
+- Publications와 홈은 _data/publications.yml 목록을 공유합니다. url에는 DOI 링크를, pdf에는 선택적으로 공개 파일 경로를 넣습니다.
+- 공개 가능한 리뷰 PDF를 review-pdfs/에 올리면 Reviews에 표시됩니다. 예시 파일명은 2026-12-26_Cuprate_phonons.pdf입니다. 파일명에 #, ? 기호는 피하세요. 이 저장소의 PDF는 누구나 볼 수 있습니다.
+- arXiv picks 지도는 daily_papers.json 업데이트 후 빌드될 때 갱신됩니다. keywords, tags와 제목에서 찾은 주제를 사용하며 없으면 첫 카테고리로 묶습니다. 각 논문은 공통 태그나 제목 단어가 많은 앞선 논문 중 최대 두 편에 연결됩니다. 인용 관계를 나타내지 않습니다. 필터를 적용한 뒤 최대 180편을 표시합니다. 연도는 출판일, arXiv ID, 추천일 순으로 보완합니다.
+- 방문 통계는 기본적으로 꺼져 있습니다. Umami Cloud에서 개인 계정에 sehyunphy.github.io를 등록하고 _config.yml의 umami_website_id에 공개 Website ID만 입력하세요. 대시보드 공유 링크는 생성하지 마세요. 비밀번호와 API 키는 넣지 마세요. 활성화한 뒤 개인 대시보드에서 Visitors, Referrers, Countries를 확인하세요.
