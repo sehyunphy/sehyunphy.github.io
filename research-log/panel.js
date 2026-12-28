@@ -1,4 +1,5 @@
 const endpoint='https://api.github.com/repos/sehyunphy/sho-research-log'
+const CONFIG='/contents/projects.json'
 async function api(token,path='',method='GET',body){
  if(!token)throw Error('Connect GitHub first.')
  let r=await fetch(endpoint+path,{method,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'},credentials:'omit',cache:'no-store',redirect:'error',body:body?JSON.stringify(body):undefined})
@@ -16,20 +17,35 @@ function route(id){
  if(!/^[0-9a-f]{64}$/.test(id))throw Error('Invalid paper ID')
  return '/contents/papers/'+id+'.json'
 }
+const decode=b64=>new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g,'')),x=>x.charCodeAt(0)))
+const encode=text=>{let bytes=new TextEncoder().encode(text);return {bytes,content:btoa(Array.from(bytes,v=>String.fromCharCode(v)).join(''))}}
 async function readRemote(t,id){
  let file=await api(t,route(id))
  if(!file)return {data:{days:{}}}
  if(!file.content)throw Error('Cannot read existing record. Kept it unchanged.')
- let data=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(file.content),x=>x.charCodeAt(0))))
+ let data=JSON.parse(decode(file.content))
  if(data.id!==id||!data.days)throw Error('Unexpected record. Kept it unchanged.')
  return {data,sha:file.sha}
 }
 async function writeRemote(t,id,data,sha){
- let bytes=new TextEncoder().encode(JSON.stringify(data))
+ let {bytes,content}=encode(JSON.stringify(data))
  if(bytes.length>950000)throw Error('Record too large. Shorten notes before syncing.')
- let content=btoa(Array.from(bytes,v=>String.fromCharCode(v)).join(''))
  await verify(t)
  return api(t,route(id),'PUT',{message:'Update private reading record',sha,content})
+}
+async function readConfig(t){
+ let file=await api(t,CONFIG)
+ if(!file)return {data:SHO.defaults()}
+ if(!file.content)throw Error('Cannot read projects.json. Kept it unchanged.')
+ let raw
+ try{raw=JSON.parse(decode(file.content))}catch{throw Error('projects.json is not valid JSON. Fix or delete it in sho-research-log.')}
+ return {data:SHO.sanitize(raw),sha:file.sha}
+}
+async function writeConfig(t,data,sha){
+ let {bytes,content}=encode(JSON.stringify(data,null,1))
+ if(bytes.length>200000)throw Error('Project list too large.')
+ await verify(t)
+ return api(t,CONFIG,'PUT',{message:'Update research projects',sha,content})
 }
 function localDay(){let d=new Date();return [d.getFullYear(),String(1+d.getMonth()).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function drawGraph(doc,box,map,go){
@@ -92,10 +108,12 @@ async function unpublish(t,id){
  await site(t,id,'DELETE',{sha:file.sha,message:'Unpublish SHO review'})
 }
 const $=id=>document.getElementById(id)
-let session='',records=[],mode='papers',idle,epoch=0
+let session='',records=[],mode='progress',idle,epoch=0
+let cfg=null,cfgSha,dirty=false,saveTimer,saving=null,saveState='saved',saveError=''
 function lock(){
- session='';epoch++;records=[];clearTimeout(idle);$('key').value=$('find').value=$('status').textContent=''
- $('items').replaceChildren();$('paper').replaceChildren();$('lock').hidden=$('desk').hidden=true;$('gate').hidden=false
+ session='';epoch++;records=[];clearTimeout(idle);clearTimeout(saveTimer);$('key').value=$('find').value=$('status').textContent=''
+ cfg=null;cfgSha=undefined;dirty=false;saving=null;saveState='saved';SHO.reset()
+ $('items').replaceChildren();$('paper').replaceChildren();$('board').replaceChildren();$('lock').hidden=$('desk').hidden=true;$('gate').hidden=false
 }
 function touch(){if(session){clearTimeout(idle);idle=setTimeout(lock,900000)}}
 for(let type of ['pointerdown','keydown','wheel'])window.addEventListener(type,touch)
@@ -116,8 +134,11 @@ async function reload(){
   if(!/^[a-f0-9]{64}\.json$/.test(f.name))continue
   let r=await readRemote(t,f.name.slice(0,-5));if(r.sha)all.push(r)
  }
+ const c=await readConfig(t)
  if(stamp!==epoch)return
- records=all.sort((a,b)=>b.data.updated.localeCompare(a.data.updated));$('lock').hidden=$('desk').hidden=false;$('gate').hidden=true;touch();listItems()
+ cfgSha=c.sha
+ if(!dirty)cfg=c.data
+ records=all.sort((a,b)=>(b.data.updated||'').localeCompare(a.data.updated||''));$('lock').hidden=$('desk').hidden=false;$('gate').hidden=true;touch();view()
 }
 $('unlock').onclick=()=>work($('unlock'),async()=>{
  session=$('key').value.trim();$('key').value='';touch()
@@ -125,18 +146,66 @@ $('unlock').onclick=()=>work($('unlock'),async()=>{
 })
 $('key').onkeydown=e=>{if(e.key==='Enter')$('unlock').click()}
 $('lock').onclick=lock;$('reload').onclick=()=>work($('reload'),reload)
-for(let type of ['papers','daily'])$(type).onclick=()=>{mode=type;listItems()}
+for(let type of ['progress','papers','daily'])$(type).onclick=()=>{mode=type;view()}
 $('find').oninput=listItems
+
+// ---------- projects board ----------
+function view(){
+ for(let type of ['progress','papers','daily']){$(type).className=mode===type?'active':'';$(type).setAttribute('aria-selected',String(mode===type))}
+ $('board').hidden=mode!=='progress';$('reader').hidden=mode==='progress'
+ if(mode==='progress')board();else listItems()
+}
+function board(){
+ SHO.render($('board'),{records:records.map(r=>r.data),config:cfg,today:localDay(),changed,open:openPaper})
+ paintSave()
+}
+function openPaper(id){
+ mode='papers';$('find').value='';view()
+ let i=records.findIndex(r=>r.data.id===id),btn=$('items').children[i]
+ if(btn){btn.click();btn.scrollIntoView({block:'nearest'});$('paper').scrollIntoView({block:'start'})}
+}
+function changed(soft){
+ dirty=true;saveState='pending';clearTimeout(saveTimer);saveTimer=setTimeout(flush,1500)
+ if(soft)SHO.rename($('board'),cfg);else board()
+ paintSave()
+}
+function paintSave(){
+ let box=$('savestate');if(!box)return
+ box.replaceChildren();box.className=saveState
+ if(saveState==='error'){
+  box.append(saveError+' ')
+  make(box,'button','Retry save',flush).className='link'
+ }else box.textContent={pending:'Unsaved changes',saving:'Saving…',saved:cfgSha?'Projects saved':'Using default projects'}[saveState]||''
+}
+async function flush(){
+ clearTimeout(saveTimer)
+ if(saving)await saving.catch(()=>{})
+ if(!dirty||!session)return
+ const t=session,stamp=epoch,snapshot=JSON.stringify(cfg)
+ saveState='saving';paintSave()
+ saving=writeConfig(t,cfg,cfgSha)
+ try{
+  let res=await saving
+  if(stamp!==epoch)return
+  cfgSha=res?.content?.sha
+  if(JSON.stringify(cfg)===snapshot){dirty=false;saveState='saved'}
+  else{saveState='pending';saveTimer=setTimeout(flush,1500)}
+ }catch(e){
+  if(stamp!==epoch)return
+  saveState='error';saveError=/^GitHub 40[134]/.test(e.message)?'Could not save. The token needs Contents read and write on sho-research-log.':e.message
+ }finally{saving=null;paintSave()}
+}
+
+// ---------- papers and daily log ----------
 function listItems(){
  let box=$('items');box.replaceChildren();$('paper').replaceChildren()
- for(let type of ['papers','daily'])$(type).className=mode===type?'active':''
  let rows=records.flatMap(r=>mode==='papers'?[{r,date:''}]:Object.keys(r.data.days).map(date=>({r,date})))
  if(mode==='daily')rows.sort((a,b)=>b.date.localeCompare(a.date))
  for(let {r,date} of rows){
   let p=r.data
   if(!JSON.stringify(date?[p.title,date,p.days[date]]:p).toLowerCase().includes($('find').value.toLowerCase()))continue
   let b=make(box,'button','',()=>{for(let other of box.children)other.className='';b.className='active';show(r,date)})
-  make(b,'small',date||p.updated.slice(0,10));make(b,'div',p.title)
+  make(b,'small',date||(p.updated||'').slice(0,10));make(b,'div',p.title)
  }
  if(box.firstChild)box.firstChild.click()
  else make($('paper'),'p',records.length?'No matching entries.':'No papers yet. Use Review in Zotero to sync your first entry.')
@@ -145,6 +214,8 @@ function show(r,date){
  const box=$('paper'),p=r.data
  box.replaceChildren();make(box,'small',date||'PAPER REVIEW').className='cap';make(box,'h2',p.title)
  make(box,'p',[p.authors,p.doi].filter(Boolean).join(' · '))
+ let proj=cfg&&SHO.projectOf(records.map(x=>x.data),cfg,p.id)
+ if(proj)make(box,'p','Project: '+proj.name+(proj.how==='manual'?' (set by you)':proj.hit.length?' (matched '+proj.hit.slice(0,4).join(', ')+')':'')).className='proj-line'
  let pages=new Set(Object.values(p.days).flatMap(d=>d.pages))
  let meter=make(box,'progress');meter.max=p.total||1;meter.value=pages.size
  make(box,'small',pages.size+' of '+p.total+' pages visited · '+Object.keys(p.days).length+' reading days')
