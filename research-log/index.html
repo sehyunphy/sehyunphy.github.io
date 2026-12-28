@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://api.github.com; style-src 'unsafe-inline'; script-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Research log · Sehyun Oh</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172d36;background:#f6f6f0;font:16px/1.55 system-ui}main{width:min(1090px,93%);margin:auto;padding:22px 0 80px}header,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #cbd6d5;padding:8px 0 20px}h1,h2{font:normal clamp(32px,5vw,55px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:14px 0 24px}h2{font-size:31px;letter-spacing:-.025em}h3{font-size:17px;margin:10px 0}small,summary{color:#44636b}a{color:#07685c;text-decoration:none}a:hover{text-decoration:underline}.cap{color:#106e61;font-weight:700;letter-spacing:.14em;font-size:11px;text-transform:uppercase}
+button,input,textarea,select{font:inherit;color:inherit;padding:10px 14px;border:1px solid #bdd1cc;border-radius:7px;background:white;min-width:0}button,summary{cursor:pointer}button:hover,.active{background:#d9ede7}button.main{background:#116557;color:white;border-color:#116557}button.red{color:#9a3828}button:disabled{opacity:.55;cursor:wait}input,textarea{width:100%;margin:7px 0 14px}textarea{resize:vertical;min-height:120px}section,article{background:white;padding:clamp(18px,4vw,36px);border:1px solid #dce3df;border-radius:14px;overflow-wrap:anywhere}
+#gate{margin:10vh auto 0;max-width:550px}#gate p{color:#52656b}#desk{margin-top:32px}.cols{display:grid;grid-template-columns:32% 1fr;gap:24px;align-items:start}aside,article{min-width:0}aside button{display:block;width:100%;text-align:left;margin-bottom:7px;overflow-wrap:anywhere}pre{font:16px/1.75 system-ui;white-space:pre-wrap;overflow-wrap:anywhere}hr{border:none;border-top:1px solid #e3e9e7;margin:24px 0}#status{text-align:center;color:#8c402d}progress{width:100%;accent-color:#087567}summary{padding:12px 0}button+button{margin-left:0}#items{max-height:70vh;overflow:auto}#graph button{font-size:13px} [hidden]{display:none!important}@media(max-width:740px){.cols{display:block}#items{max-height:215px;margin-bottom:16px}}
+</style></head><body><main>
+<header><a href="/">← Sehyun Oh</a><span class="cap">Private workspace</span><button hidden id="lock">Lock</button></header>
+<p id="status" role="status"></p>
+<section id="gate"><div class="cap">Paper reader &nbsp; / &nbsp; SHO</div><h1>Research log</h1>
+<p>Open your private reading history, reference maps and paper reviews.</p>
+<label for="key">GitHub fine-grained token</label><input type="password" autocomplete="off" id="key" placeholder="Access to sho-research-log only">
+<button class="main" id="unlock">Unlock research log</button>
+<details><summary>How to connect</summary>Use a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">fine-grained GitHub token</a> restricted to <b>sho-research-log</b>. Grant Contents read access for viewing, or read and write for editing and deleting. In Zotero, select both this repository and sehyunphy.github.io with Contents read and write to publish. Unpublishing here also requires access to the website repository. The token stays in memory until you lock or leave this page. The panel locks after 15 minutes of inactivity.</details>
+</section>
+<div id="desk" hidden><div class="bar"><h1>Research log</h1><button id="reload">Refresh</button></div>
+<div class="cols"><aside><div class="bar"><button id="papers">Papers</button><button id="daily">Daily log</button></div><input type="search" id="find" placeholder="Search titles, notes or dates" aria-label="Search"><div id="items"></div></aside><article id="paper"></article></div></div>
+</main><script src="./panel.js"></script></body></html>
