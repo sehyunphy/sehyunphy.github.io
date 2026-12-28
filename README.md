@@ -30,6 +30,14 @@ Add more text or an inline image with ![Description](/assets/blog/another.jpg).
 
 Upload a public PDF to `review-pdfs/`. The Reviews page uses its filename as the title and displays it inline. Use underscores for spaces. For Markdown notes, copy the template in `_reviews/`, change its filename, and edit the front matter and body. Use double dollar signs for display math.
 
+## Track research progress
+
+The Progress tab of the private [research log](https://sehyunphy.github.io/research-log/) charts the reading records that the Zotero plugin syncs to sho-research-log. Panel (a) shows cumulative papers read or a progress score per project, and panel (b) shows pages read per day. Each paper adds up to 1 to the score: 0.6 for the share of its pages visited, 0.2 for daily notes and memos, and 0.2 for a written review.
+
+Every word of a project title is a keyword, minus filler words such as on and study. Add more keywords under each title. Matching ignores case and plurals, and a trailing * matches a stem, as in supercond*. A paper goes to the project whose keywords it matches most strongly in its title, notes and review. Rare keywords and ones you add weigh more. Move any paper by hand from its project's paper list.
+
+Titles, keywords and manual assignments save automatically to projects.json in sho-research-log, which needs a token with Contents read and write. Suggest next reads sends the project's DOIs to OpenAlex, ranks the works they cite most often, and names a nearby topic that none of the project's papers cover yet. It works without an OpenAlex key within the free daily allowance.
+
 ## Connect the weekday digest
 
 The separate [paper-digest repository](https://github.com/sehyunphy/paper-digest) writes English summaries to `_data/daily_papers.json`. Each day contains date, scanned, categories, and papers. Each paper has id, title, authors, url, pdf, categories, and summary. Optional tags and keywords improve grouping.
