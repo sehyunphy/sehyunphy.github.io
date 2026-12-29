@@ -52,7 +52,14 @@ button.chip.add{border-style:dashed;color:#07685c;padding:3px 10px}button.chip.a
 .plist select{padding:4px 6px;font-size:13px;max-width:150px}
 .meter{height:3px;background:#e3e9e7;margin:6px 0 3px;max-width:240px}.meter i{display:block;height:100%;background:var(--c)}
 .proj-line{color:#44636b;margin-top:-6px}
-@media(max-width:740px){.lede{font-size:18px}.legend{min-height:0}.tools .grow{display:none}}
+.todocols{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:36px;align-items:start}.todocols h3{font:600 17px/1.3 system-ui;margin:0 0 12px}.todocols aside h3:not(:first-child){margin-top:30px}
+.tasks{list-style:none;margin:0 0 24px;padding:0}.task{border-top:1px solid #dce3df;padding:14px 0;overflow-wrap:anywhere}
+.thead{font:19px/1.35 Georgia,serif}.tid{font:600 14px system-ui;color:#44636b;margin-right:9px}.ttag{font:13px system-ui;border:1px solid #bdd1cc;border-radius:999px;padding:1px 9px;margin-right:8px;background:white;white-space:nowrap}
+.trow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:8px;font-size:14px}.trow b{font-variant-numeric:tabular-nums}.trow .late{color:#9a3828}
+.scale{width:min(260px,100%);height:9px;border-radius:5px;background:#e0e7e4;overflow:hidden}.scale i{display:block;height:100%;background:#116557}
+.task.done .ttitle{color:#5d777e;text-decoration:line-through}.treason{font-size:14px;color:#52656b;margin:6px 0 0}.tnext{font-size:15px;color:#07685c;margin:6px 0 0}
+.tlog{margin:8px 0 0;padding-left:20px;font-size:15px}.sug{border-top:1px solid #dce3df;padding:9px 0;font-size:15px;line-height:1.4;overflow-wrap:anywhere}.sug small{display:block}
+@media(max-width:740px){.todocols{grid-template-columns:minmax(0,1fr)}.lede{font-size:18px}.legend{min-height:0}.tools .grow{display:none}}
 </style></head><body><main>
 <header><a href="/">← Sehyun Oh</a><span class="cap">Private workspace</span><button hidden id="lock">Lock</button></header>
 <p id="status" role="status"></p>
@@ -63,7 +70,7 @@ button.chip.add{border-style:dashed;color:#07685c;padding:3px 10px}button.chip.a
 <details><summary>How to connect</summary>Use a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">fine-grained GitHub token</a> restricted to <b>sho-research-log</b>. Grant Contents read access for viewing, or read and write for editing, deleting and saving projects. Project titles, keywords and manual assignments are stored in projects.json in the same repository. In Zotero, select both this repository and sehyunphy.github.io with Contents read and write to publish. Unpublishing here also requires access to the website repository. The token stays in memory until you lock or leave this page. The panel locks after 15 minutes of inactivity.</details>
 </section>
 <div id="desk" hidden><div class="bar"><h1>Research log</h1><button id="reload">Refresh</button></div>
-<nav class="tabs" role="tablist" aria-label="Views"><button id="progress" role="tab">Progress</button><button id="papers" role="tab">Papers</button><button id="daily" role="tab">Daily log</button></nav>
-<div id="board"></div>
+<nav class="tabs" role="tablist" aria-label="Views"><button id="progress" role="tab">Progress</button><button id="papers" role="tab">Papers</button><button id="daily" role="tab">Daily log</button><button id="todo" role="tab">To do</button></nav>
+<div id="board"></div><div id="tasks" hidden></div>
 <div class="cols" id="reader" hidden><aside><input type="search" id="find" placeholder="Search titles, notes or dates" aria-label="Search"><div id="items"></div></aside><article id="paper"></article></div></div>
-</main><script src="./progress.js"></script><script src="./panel.js"></script></body></html>
+</main><script src="./progress.js"></script><script src="./todo.js"></script><script src="./panel.js"></script></body></html>
