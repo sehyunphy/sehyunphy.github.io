@@ -47,6 +47,10 @@ async function writeConfig(t,data,sha){
  await verify(t)
  return api(t,CONFIG,'PUT',{message:'Update research projects',sha,content})
 }
+async function readTodo(t){
+ let file=await api(t,'/contents/todo.json')
+ try{return file?.content?JSON.parse(decode(file.content)):null}catch{return null}
+}
 function localDay(){let d=new Date();return [d.getFullYear(),String(1+d.getMonth()).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function drawGraph(doc,box,map,go){
  box.replaceChildren()
@@ -108,12 +112,13 @@ async function unpublish(t,id){
  await site(t,id,'DELETE',{sha:file.sha,message:'Unpublish SHO review'})
 }
 const $=id=>document.getElementById(id)
-let session='',records=[],mode='progress',idle,epoch=0
+const MODES=['progress','papers','daily','todo']
+let session='',records=[],mode=location.hash==='#todo'?'todo':'progress',idle,epoch=0,todo=null
 let cfg=null,cfgSha,dirty=false,saveTimer,saving=null,saveState='saved',saveError=''
 function lock(){
  session='';epoch++;records=[];clearTimeout(idle);clearTimeout(saveTimer);$('key').value=$('find').value=$('status').textContent=''
  cfg=null;cfgSha=undefined;dirty=false;saving=null;saveState='saved';SHO.reset()
- $('items').replaceChildren();$('paper').replaceChildren();$('board').replaceChildren();$('lock').hidden=$('desk').hidden=true;$('gate').hidden=false
+ $('items').replaceChildren();$('paper').replaceChildren();$('board').replaceChildren();$('tasks').replaceChildren();todo=null;$('lock').hidden=$('desk').hidden=true;$('gate').hidden=false
 }
 function touch(){if(session){clearTimeout(idle);idle=setTimeout(lock,900000)}}
 for(let type of ['pointerdown','keydown','wheel'])window.addEventListener(type,touch)
@@ -134,8 +139,9 @@ async function reload(){
   if(!/^[a-f0-9]{64}\.json$/.test(f.name))continue
   let r=await readRemote(t,f.name.slice(0,-5));if(r.sha)all.push(r)
  }
- const c=await readConfig(t)
+ const c=await readConfig(t),plan=await readTodo(t)
  if(stamp!==epoch)return
+ todo=plan
  cfgSha=c.sha
  if(!dirty)cfg=c.data
  records=all.sort((a,b)=>(b.data.updated||'').localeCompare(a.data.updated||''));$('lock').hidden=$('desk').hidden=false;$('gate').hidden=true;touch();view()
@@ -146,14 +152,14 @@ $('unlock').onclick=()=>work($('unlock'),async()=>{
 })
 $('key').onkeydown=e=>{if(e.key==='Enter')$('unlock').click()}
 $('lock').onclick=lock;$('reload').onclick=()=>work($('reload'),reload)
-for(let type of ['progress','papers','daily'])$(type).onclick=()=>{mode=type;view()}
+for(let type of MODES)$(type).onclick=()=>{mode=type;view()}
 $('find').oninput=listItems
 
 // ---------- projects board ----------
 function view(){
- for(let type of ['progress','papers','daily']){$(type).className=mode===type?'active':'';$(type).setAttribute('aria-selected',String(mode===type))}
- $('board').hidden=mode!=='progress';$('reader').hidden=mode==='progress'
- if(mode==='progress')board();else listItems()
+ for(let type of MODES){$(type).className=mode===type?'active':'';$(type).setAttribute('aria-selected',String(mode===type))}
+ $('board').hidden=mode!=='progress';$('tasks').hidden=mode!=='todo';$('reader').hidden=mode==='progress'||mode==='todo'
+ if(mode==='progress')board();else if(mode==='todo')TODO.render($('tasks'),todo,localDay());else listItems()
 }
 function board(){
  SHO.render($('board'),{records:records.map(r=>r.data),config:cfg,today:localDay(),changed,open:openPaper})
